@@ -18,3 +18,12 @@ def test_empty_mean_raises():
 def test_empty_variance_raises():
     with pytest.raises(ValueError):
         variance([])
+
+def test_mean_generator():
+    values = (x for x in range(1, 6))
+    assert mean(values) == 3
+
+
+def test_variance_large_sequence():
+    values = list(range(1, 101))
+    assert variance(values) == pytest.approx(833.25)
